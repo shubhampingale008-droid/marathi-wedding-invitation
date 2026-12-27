@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbf5e5;
+  --color-parchment: #fdf8ec;
+  --color-parchment-deep: #f6eedb;
+  --color-ink: #2f301e;
+  --color-bronze: #3a2c15;
+  --color-sepia: #433f2b;
+  --color-sepia-muted: #574e36;
+  --color-gold-deep: #73561f;
+  --color-gold: #9e7d3b;
+  --color-gold-mid: #b08d47;
+  --color-gold-soft: #c9ab6f;
+  --font-display: "Rozha One", "Noto Serif Devanagari", Georgia, serif;
+  --font-serif-mr: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  --font-monogram: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #fbf5e5;
+    color: #2f301e;
+    font-family: var(--font-serif-mr);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fbf5e5;
+    color: #2f301e;
+    font-family: var(--font-serif-mr);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9e7d3b;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-mr {
+  font-family: var(--font-serif-mr);
+}
+
+.font-monogram {
+  font-family: var(--font-monogram);
+}
+
+.paper-section {
+  background-color: #fbf5e5;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 18% 22%, rgba(253, 248, 236, 0.92), transparent 65%),
+    radial-gradient(ellipse 75% 60% at 85% 75%, rgba(246, 238, 219, 0.72), transparent 68%),
+    radial-gradient(circle at 50% 45%, rgba(201, 171, 111, 0.045), transparent 60%);
+}
+
+/* Seamless multiply blend for normalized pure-#FFFFFF watercolor artwork */
+.art-blend {
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Scrollable gallery scrollbar suppression */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shloka word-by-word reveal */
+@keyframes wordFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.shloka-word {
+  display: inline-block;
+  opacity: 0;
+  animation: wordFadeIn 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hanging brass bells drop-in & gentle pendulum sway */
+@keyframes bellsDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes bellsSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.bells-animate {
+  transform-origin: 65% 0%;
+  animation:
+    bellsDrop 950ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    bellsSway 5.4s ease-in-out 950ms infinite;
+}
+
+/* Lotuses gentle rise */
+@keyframes lotusRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lotus-rise {
+  animation: lotusRise 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gold divider line reveal */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(176, 141, 71, 0.55) 20%,
+    rgba(115, 86, 31, 0.85) 50%,
+    rgba(176, 141, 71, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+/* Falling rose & lotus petals */
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(var(--petal-rot-start, 0deg)) scale(var(--petal-scale, 1));
+  }
+  10% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--petal-drift, 32px), 48vh, 0)
+      rotate(calc(var(--petal-rot-start, 0deg) + 180deg)) scale(var(--petal-scale, 1));
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--petal-drift, 32px) * -0.6), 108vh, 0)
+      rotate(calc(var(--petal-rot-start, 0deg) + 390deg)) scale(var(--petal-scale, 1));
+  }
+}
+
+.falling-petal {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform, opacity;
+  animation: petalFall var(--petal-dur, 4.5s) cubic-bezier(0.28, 0.45, 0.35, 1) var(--petal-delay, 0s)
+    both;
+}
+
+/* Subtle gold scroll dot */
+@keyframes goldPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(0.75);
+  }
+}
+
+.gold-dot-pulse {
+  animation: goldPulse 1.8s ease-in-out infinite;
+}
+
+/* Scroll parchment unroll transition */
+.scroll-body {
+  transition:
+    max-height 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-top 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-bottom 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Wooden roller shading */
+.scroll-roller {
+  background: linear-gradient(
+    180deg,
+    #5c3d15 0%,
+    #b68c40 28%,
+    #e5c983 47%,
+    #a87f35 72%,
+    #4c3210 100%
+  );
+  box-shadow:
+    0 5px 14px rgba(58, 44, 21, 0.24),
+    inset 0 1px 1px rgba(255, 245, 214, 0.45);
+}
+
+.scroll-cap {
+  background: linear-gradient(180deg, #4b3110 0%, #8f6b29 45%, #3d260b 100%);
+  box-shadow: 0 3px 8px rgba(58, 44, 21, 0.28);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .shloka-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .bells-animate,
+  .lotus-rise,
+  .gold-dot-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .falling-petal {
+    display: none !important;
+  }
+  .scroll-body {
+    transition: none !important;
+  }
+}
